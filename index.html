@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="交互探索经典问题的状态、合法移动与最短路径。">
+<title>状态空间 · State Space</title>
+<style>
+:root{font-family:system-ui,"Microsoft YaHei",sans-serif;color:#e9eef9;background:#0b1020;color-scheme:dark;font-size:16px}*{box-sizing:border-box}body{margin:0}main{max-width:1120px;margin:auto;padding:64px 28px 32px}.brand{font-size:14px;letter-spacing:.12em;color:#a8b5ce}header{margin-top:56px;max-width:700px}h1{font-size:clamp(36px,6vw,60px);line-height:1.2;letter-spacing:-.04em;margin:0}header p{font-size:18px;color:#a8b5ce;line-height:1.9;margin:22px 0 0}.catalog{margin-top:52px}h2{font-size:17px;font-weight:500;margin:0 0 16px;color:#c1cee5}.project{display:grid;grid-template-columns:minmax(0,1fr) 300px;align-items:center;gap:40px;text-decoration:none;color:inherit;padding:32px;background:#111b2d;border:1px solid #29364f;border-radius:18px;transition:border-color .18s,background .18s}.project:hover{background:#162239;border-color:#698bbd}.project:focus-visible{outline:3px solid #9dc0ff;outline-offset:5px}.category{font-size:13px;color:#a8b5ce}.project h3{font-size:30px;letter-spacing:-.02em;margin:12px 0}.description{color:#b3c0d7;line-height:1.9;margin:0;max-width:540px}.features{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}.features span{font-size:13px;padding:5px 9px;border:1px solid #35435f;border-radius:6px;color:#c1cee5}.open{display:inline-block;background:#b9d2ff;color:#122342;border-radius:9px;padding:10px 17px;margin-top:28px;font-weight:650}.preview{width:100%;height:auto;display:block}.preview path{fill:none;stroke:#52637e;stroke-width:1.4;stroke-linejoin:round}.preview .route{stroke:#f6c26c;stroke-width:3;stroke-linecap:round}.preview circle{fill:#83a8dc}.preview .current{fill:#f6c26c;stroke:#fff5dc;stroke-width:2}.preview .goal{fill:#0b1020;stroke:#77e2ba;stroke-width:2}footer{margin-top:48px;border-top:1px solid #29364f;padding-top:20px;font-size:13px;color:#8e9bb4}@media(max-width:700px){main{padding:30px 20px}header{margin-top:38px}header p{font-size:16px}.catalog{margin-top:36px}.project{grid-template-columns:1fr;gap:26px;padding:24px}.preview{max-width:260px;margin:auto}.project h3{font-size:27px}.open{margin-top:22px}}
+</style>
+</head>
+<body>
+<main>
+<div class="brand">STATE SPACE</div>
+<header><h1>探索状态之间的可能。</h1><p>从一个局面出发，观察合法移动如何连接整个状态空间，寻找抵达目标的最短路径。</p></header>
+<section class="catalog" aria-labelledby="catalogTitle"><h2 id="catalogTitle">交互探索</h2>
+<a class="project" href="tower-of-hanoi/index.html" aria-label="打开汉诺塔交互页面">
+<div><span class="category">经典问题 · 状态图与路径</span><h3>汉诺塔</h3><p class="description">自定义盘子数量、初始摆放与目标柱，在棋盘和递归状态图中观察每一步移动。</p><div class="features"><span>逐步求解</span><span>状态空间</span><span>移动动画</span></div><span class="open">打开汉诺塔</span></div>
+<svg class="preview" viewBox="0 0 300 266" aria-hidden="true"><path d="M20 244L150 20L280 244ZM85 132L215 132L150 244ZM52.5 188L117.5 188L85 244ZM117.5 76L182.5 76L150 132ZM182.5 188L247.5 188L215 244Z"/><path class="route" d="M20 244L150 20"/><g><circle cx="52.5" cy="188" r="4"/><circle cx="85" cy="132" r="4"/><circle cx="117.5" cy="76" r="4"/><circle cx="182.5" cy="76" r="4"/><circle cx="215" cy="132" r="4"/><circle cx="247.5" cy="188" r="4"/><circle cx="85" cy="244" r="4"/><circle cx="150" cy="244" r="4"/><circle cx="215" cy="244" r="4"/><circle cx="280" cy="244" r="4"/><circle cx="117.5" cy="188" r="4"/><circle cx="182.5" cy="188" r="4"/></g><circle class="current" cx="20" cy="244" r="6"/><circle class="goal" cx="150" cy="20" r="8"/></svg>
+</a></section>
+<footer>State Space · 本地交互探索 · 无需联网</footer>
+</main>
+</body>
+</html>

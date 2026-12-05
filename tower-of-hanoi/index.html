@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>汉诺塔 · 一步一步</title>
+<style>
+:root{font-family:system-ui,"Microsoft YaHei",sans-serif;color:#e9eef9;background:#0b1020;color-scheme:dark;font-size:16px}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button,select,input{border:1px solid #35435f;border-radius:9px;background:#172239;color:inherit;padding:10px 14px}button{cursor:pointer}button:hover:not(:disabled){background:#263856;border-color:#87aaff}button:disabled{opacity:.4;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #9dc0ff;outline-offset:3px}button.primary{background:#b9d2ff;color:#122342;border-color:#b9d2ff;font-weight:700}button,input,select{max-width:100%}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,40px);letter-spacing:-1px}h2{font-size:20px}h3{font-size:15px;font-weight:600}p{line-height:1.7}.muted{color:#a8b5ce}.hidden{display:none!important}.wrap{max-width:1440px;margin:auto;padding:32px 28px}.page-header{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:26px}.page-header p{margin-top:9px}.badge{border:1px solid #35435f;border-radius:30px;padding:8px 14px;white-space:nowrap;color:#b9d2ff}.card{border:1px solid #29364f;background:#111b2d;border-radius:16px;padding:22px}.workspace{display:grid;grid-template-columns:330px minmax(0,1fr);gap:20px;align-items:start}.panel-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}.section-description{font-size:14px;color:#a8b5ce;line-height:1.8;margin-top:8px}.setup-summary{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;font-size:14px;color:#c1cee5}.setup-summary span{padding:6px 10px;background:#19243a;border-radius:7px}.setup-block{border-top:1px solid #29364f;margin-top:18px;padding-top:18px}.field{display:grid;gap:8px;font-size:14px}.count-controls{display:flex;gap:9px;align-items:end}.count-controls .field{flex:1;min-width:0}.count-controls input{width:100%}.count-controls button{flex-shrink:0}.quick-presets{display:flex;gap:9px;margin-top:12px}.quick-presets button{flex:1;font-size:14px;padding:9px 10px}details>summary{cursor:pointer;font-size:14px;line-height:1.8;color:#c1cee5}details[open]>summary{margin-bottom:12px}.disk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.disk-row{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#19243a;padding:7px 8px;border-radius:8px;font-size:14px}.disk-row select{min-width:0;width:54px;padding:5px}.pagination{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:12px;font-size:14px}.pagination button{font-size:13px;padding:7px 9px}.import-caption{font-size:13px;color:#a8b5ce;line-height:1.8;margin:8px 0 10px;overflow-wrap:anywhere}.setup-footer{display:grid;gap:10px;border-top:1px solid #29364f;margin-top:18px;padding-top:18px}.setup-footer button{width:100%}.locked-message{font-size:14px;color:#a8b5ce;line-height:1.8;margin-top:18px}.import-button{font-size:14px;width:100%}.simulation-panel{min-width:0}.target-control{display:flex;gap:10px;align-items:center;font-size:14px}.target-control select{min-width:85px;padding:8px 10px}.stage{margin-top:18px;background:radial-gradient(ellipse at 50% 100%,#21344b,#10192a 75%);border:1px solid #29364f;border-radius:12px;padding:15px 12px 12px}.stage-top{display:flex;justify-content:space-between;gap:16px;font-size:14px;line-height:1.7}.stage-top #stageHint{color:#a8b5ce}.stage-top #targetLabel{white-space:nowrap;color:#b9d2ff}.board{position:relative}.towers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.tower{padding:0;position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-height:300px;background:transparent!important;border:0;border-radius:10px;color:#e9eef9}.tower:disabled{opacity:1;cursor:default}.tower:before{content:"";position:absolute;bottom:44px;top:55px;width:8px;background:#53617d;border-radius:8px}.tower:after{content:"";position:absolute;bottom:36px;width:94%;height:8px;background:#53617d;border-radius:8px}.tower.target:after{background:#b9d2ff}.tower.selected{outline:2px solid #f6c26c;background:#1e2a41!important}.stack{position:relative;z-index:1;width:100%;display:flex;flex-direction:column;align-items:center;gap:3px;padding:60px 0 47px}.disk{height:27px;min-width:36px;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#101b2c;font-weight:750;font-size:14px;box-shadow:inset 0 1px 0 #ffffff70,0 2px 4px #0003}.disk.highlight{outline:2px solid #f6c26c;outline-offset:2px}.disk.ghost{opacity:.4;outline:2px dashed #d6e8ff;outline-offset:1px;box-shadow:none}.tower-label{position:absolute;bottom:0;font-weight:650}.compressed{background:#142137;color:#c7d5ee;border:1px dashed #63738c;border-radius:5px;padding:5px 8px;font-size:12px;width:90%;text-align:center}.move-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:3}.move-guide-note{font-size:13px;color:#a8b5ce;margin-top:12px;line-height:1.7}.solution-info{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;margin-top:18px;align-items:start}.eyebrow{font-size:14px;color:#a8b5ce;margin-bottom:7px}.next{font-size:21px;font-weight:650;line-height:1.6}.stats{display:flex;gap:22px;max-width:280px}.number{font-size:22px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;max-height:90px;overflow:auto}.play-controls{margin-top:18px;border-top:1px solid #29364f;padding-top:18px}.play-main{display:flex;gap:9px;flex-wrap:wrap}.play-main #next{flex:1}.play-options{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:14px;font-size:14px}.play-options select{min-width:90px;padding:6px 9px}.check-control{display:flex;align-items:center;gap:8px}.check-control input{width:16px;height:16px;margin:0;accent-color:#b9d2ff}.reset-control{margin-left:auto;font-size:14px;padding:7px 10px}.ready-message{font-size:14px;color:#a8b5ce;border-top:1px solid #29364f;margin-top:18px;padding-top:16px;line-height:1.8}.status{font-size:14px;line-height:1.8;color:#f6c26c;min-height:26px;margin-top:14px}.status:empty{display:none}.state-graph{margin-top:22px}.graph-heading{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.graph-heading .muted{font-size:14px}.graph-controls{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;align-items:center;border-top:1px solid #29364f;padding-top:16px;margin-top:16px}.control-group{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.graph-controls button{padding:7px 11px;font-size:14px}.graph-density{display:flex;gap:8px;align-items:center;font-size:14px}.graph-density select{font-size:14px;min-width:0;padding:7px 10px}.graph-legend{display:flex;gap:18px;flex-wrap:wrap;margin:16px 0 10px;font-size:13px;color:#c1cee5}.graph-legend span{display:flex;align-items:center;gap:8px}.key-node{width:10px;height:10px;background:#f6c26c;border:2px solid #fff1ce;border-radius:50%;display:inline-block}.key-goal{width:11px;height:11px;border:2px solid #77e2ba;transform:rotate(45deg);display:inline-block}.key-path{width:23px;border-top:3px solid #f6c26c;display:inline-block}.key-edge{width:23px;border-top:1px solid #637792;display:inline-block}.graph-viewport{position:relative;background:#0c1425;border-radius:12px;overflow:hidden;margin-top:12px}.graph-svg{display:block;width:100%;height:auto;max-height:78vh;min-height:300px;touch-action:none;cursor:grab}.graph-svg:active{cursor:grabbing}.graph-svg:focus-visible{outline:2px solid #9dc0ff;outline-offset:-3px}.graph-edges{stroke:#52637e;stroke-width:1.2;fill:none;pointer-events:none}.graph-route{stroke:#f6c26c;stroke-width:3.1;fill:none;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}.graph-dots{fill:none;stroke-width:3;stroke-linecap:round;pointer-events:none}.graph-dots.region-0{stroke:#83a8dc}.graph-dots.region-1{stroke:#a69bd2}.graph-dots.region-2{stroke:#78afa9}.graph-selected{fill:none;stroke:#d6a5ff;stroke-width:2;pointer-events:none}.graph-hover-ring{fill:none;stroke:#d2e5ff;stroke-width:1.5;pointer-events:none}.graph-current{fill:#f6c26c;stroke:#fff5dc;stroke-width:2;pointer-events:none}.graph-goal{fill:#0c1425;stroke:#77e2ba;stroke-width:2.5;pointer-events:none}.graph-edges,.graph-route,.graph-dots,.graph-current,.graph-goal,.graph-selected,.graph-hover-ring{vector-effect:non-scaling-stroke}.graph-corner{fill:#c1cee5;pointer-events:none}.graph-current-code{font-size:14px;line-height:1.8;color:#c1cee5;margin-top:8px;overflow-wrap:anywhere}.graph-detail{display:flex;gap:14px;align-items:center;flex-wrap:wrap;border-top:1px solid #29364f;margin-top:16px;padding-top:14px}.graph-detail-text{flex:1;min-width:220px;font-size:14px;line-height:1.8;overflow-wrap:anywhere}.graph-detail button{font-size:14px}.graph-explain{border-top:1px solid #29364f;margin-top:14px;padding-top:12px}.graph-note{font-size:14px;line-height:1.9;color:#a8b5ce}.graph-empty{padding:28px 15px;line-height:1.8;color:#a8b5ce}.hover-preview{position:absolute;z-index:5;width:280px;max-width:calc(100% - 16px);padding:14px;background:#18243bf5;border:1px solid #637ca0;border-radius:12px;box-shadow:0 8px 32px #0006;pointer-events:none}.hover-preview h3{font-size:14px;overflow-wrap:anywhere}.hover-preview p{font-size:12px;color:#b4c4dd;margin-top:7px;line-height:1.8}.mini-towers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end;margin-top:10px}.mini-tower{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:90px;gap:2px;position:relative;padding-top:8px}.mini-tower:before{content:"";position:absolute;width:3px;top:6px;bottom:21px;background:#526580;border-radius:4px}.mini-disk{position:relative;z-index:1;height:14px;min-width:20px;display:flex;align-items:center;justify-content:center;border-radius:3px;color:#102039;font-size:10px;font-weight:650}.mini-label{position:relative;width:100%;text-align:center;border-top:3px solid #6a7c97;padding-top:4px;font-size:11px;color:#d9e5fa;margin-top:2px}.help{font-size:14px;line-height:1.9;color:#a8b5ce;margin-top:22px}.help summary{font-size:14px}footer{font-size:13px;color:#8e9bb4;margin-top:22px}
+@media(max-width:1100px){.workspace{grid-template-columns:300px minmax(0,1fr)}.card{padding:18px}.solution-info{grid-template-columns:1fr}.stats{max-width:none}.next{font-size:20px}.play-main #next{flex-basis:100%}}
+@media(max-width:800px){.workspace{grid-template-columns:1fr}.wrap{padding:24px 16px}.setup-panel{order:0}.simulation-panel{order:1}.disk-grid{grid-template-columns:repeat(auto-fill,minmax(125px,1fr))}.count-controls .field{flex:0 1 160px}.quick-presets{max-width:360px}.setup-footer{display:flex;flex-wrap:wrap}.setup-footer button{width:auto;flex:1}.import-button{width:auto}.graph-svg{min-height:260px;max-height:none}.solution-info{grid-template-columns:minmax(0,1fr) auto}.play-main #next{flex-basis:auto}.graph-detail-text{min-width:100%}}
+@media(max-width:500px){.page-header{align-items:flex-start}.badge{font-size:13px;padding:7px 10px}.card{padding:15px}.target-control{gap:7px}.towers{gap:5px}.stage{padding:12px 6px}.stage-top{font-size:13px}.stage-top #targetLabel{display:none}.tower{min-height:270px}.disk{font-size:12px}.solution-info{grid-template-columns:1fr}.play-main #next{flex-basis:100%}.graph-legend{gap:12px}.graph-controls{align-items:flex-start}.reset-control{margin-left:0}.graph-detail{align-items:flex-start}.hover-preview{width:250px}.page-header p{font-size:14px}}
+.flying-disk{position:fixed;z-index:100;pointer-events:none;margin:0;outline:2px solid #d6e8ff;box-shadow:0 5px 18px #0006;will-change:transform;width:auto;min-width:0}.board.animating .move-overlay{opacity:0}.board.animating .disk.ghost{opacity:0}
+</style>
+</head>
+<body>
+<main class="wrap">
+<nav aria-label="页面导航" style="margin-bottom:22px"><a href="../index.html" style="color:#b9d2ff;text-decoration:underline;text-underline-offset:4px;font-size:14px">返回状态空间索引</a></nav>
+<header class="page-header"><div><h1>汉诺塔 <span style="color:#a8b5ce;font-weight:400">/ 一步一步</span></h1><p class="muted">设置初始状态，逐步求解，在状态空间中追踪每一步。</p></div><span class="badge" id="modeBadge">设置布局</span></header>
+<div class="workspace">
+<aside class="card setup-panel" id="setupPanel" aria-labelledby="setupTitle">
+<div class="panel-heading"><h2 id="setupTitle">初始状态和目标</h2></div>
+<p class="section-description" id="setupDescription">设置盘子数量、目标柱和初始摆放，再开始求解。</p>
+<div class="setup-summary" id="setupSummary"></div>
+<section class="setup-block" id="countSection" aria-labelledby="countTitle"><h3 id="countTitle">盘子数量与重置</h3><div class="count-controls" style="margin-top:12px"><label class="field">盘子数量<input id="count" type="number" min="1" step="1" value="5" inputmode="numeric"></label><button id="applyCount">应用数量</button></div><div class="quick-presets"><button id="allA">全部放 A</button></div></section>
+<section class="setup-block" id="targetSection" aria-labelledby="targetTitle"><h3 id="targetTitle">最终目标</h3><label class="target-control" style="margin-top:12px">目标柱<select id="target"><option value="0">A 柱</option><option value="1">B 柱</option><option value="2" selected>C 柱</option></select></label></section>
+<section class="setup-block" id="editor" aria-labelledby="layoutTitle"><h3 id="layoutTitle">初始摆放</h3><label class="field" style="margin-top:12px">摆放方式<select id="layoutMethod"><option value="random">随机布局</option><option value="graph">从状态图更新</option><option value="manual" selected>逐个盘子设定</option></select></label>
+<div class="layout-method hidden" id="randomMethod"><p class="import-caption">为每个盘子随机选择柱子，始终保持大盘在下。</p><button id="random" class="import-button">生成随机布局</button></div>
+<div class="layout-method hidden" id="graphMethod"><p class="import-caption" id="graphImportDetail">在下方状态图中选中一个点，再在这里更新布局。</p><button class="import-button" id="graphAdopt" disabled>从选中状态更新</button></div>
+<div class="layout-method" id="manualMethod"><p class="section-description" style="margin:12px 0">1 号最小，同柱自动按大盘在下叠放。</p><div class="disk-grid" id="diskGrid"></div><div class="pagination"><button id="prevPage">前一页</button><span id="pageLabel"></span><button id="nextPage">后一页</button></div></div>
+</section>
+<p class="locked-message hidden" id="setupLocked">初始状态已锁定。要开始新一轮，请先编辑当前局面。</p>
+<div class="setup-footer"><button class="primary" id="start">开始求解</button><button id="edit" class="hidden" disabled>编辑当前局面</button></div>
+</aside>
+<section class="card simulation-panel" id="simulationPanel" aria-labelledby="simulationTitle">
+<div class="panel-heading"><h2 id="simulationTitle">求解操作台</h2></div>
+<div class="stage"><div class="stage-top"><p id="stageHint">初始状态预览</p><span id="targetLabel">目标 C 柱</span></div><div class="board" id="board"><div class="towers" id="towers"></div><svg class="move-overlay" id="moveOverlay" aria-hidden="true"><defs><marker id="moveArrowHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#d6e8ff"/></marker></defs><path id="moveArrow" fill="none" stroke="#d6e8ff" stroke-width="2.5" stroke-dasharray="7 5" stroke-linecap="round" marker-end="url(#moveArrowHead)"/></svg></div><p class="move-guide-note hidden" id="moveGuideNote">高亮盘子是起点，箭头指向目标柱；半透明盘子表示移动后的落点。</p></div>
+<div class="solution-info"><div><div class="eyebrow" id="nextTitle">开始后第一步</div><div class="next" id="nextHint" aria-live="polite"></div></div><div class="stats"><div><div class="eyebrow">已移动</div><div class="number" id="steps">0</div></div><div style="min-width:0"><div class="eyebrow">最少剩余步数</div><div class="number" id="remaining"></div></div></div></div>
+<div class="ready-message" id="readyMessage">确认初始状态与目标柱后，在初始状态和目标面板点击「开始求解」。</div>
+<div class="play-controls hidden" id="playControls"><div class="play-main"><button class="primary" id="next" disabled>下一步</button><button id="undo" disabled>上一步</button><button id="auto" disabled>自动演示</button></div><div class="play-options"><label>演示间隔 <select id="speed"><option value="1200">1.2 秒</option><option value="600" selected>0.6 秒</option><option value="150">0.15 秒</option></select></label><label class="check-control"><input id="animateMoves" type="checkbox" checked>移动动画</label><label class="check-control"><input id="manualMove" type="checkbox">手动移动</label><button class="reset-control" id="reset" disabled>回到初始状态</button></div></div>
+<div class="status" id="status" role="status"></div>
+</section>
+</div>
+<section class="card state-graph" id="stateGraphPanel" aria-labelledby="graphTitle">
+<div class="graph-heading"><h2 id="graphTitle">状态空间</h2><span class="muted" id="graphStats"></span></div>
+<div class="graph-controls"><div class="control-group"><button id="graphOverview">总览</button><button id="graphBack" disabled>返回上层</button><button id="graphLocate">定位当前状态</button></div><div class="control-group"><label class="graph-density">显示层数<select id="graphDepth"><option value="10" selected>自动（最多 10 层）</option><option value="5">5 层</option><option value="7">7 层</option><option value="8">8 层</option><option value="9">9 层</option><option value="11">11 层 · 177,147 点</option><option value="12">12 层 · 531,441 点</option></select></label><button id="graphZoomIn" aria-label="放大状态图">放大</button><button id="graphZoomOut" aria-label="缩小状态图">缩小</button><button id="graphFit">适应全图</button></div></div>
+<div class="graph-legend"><span><i class="key-node"></i>当前位置</span><span><i class="key-goal"></i>目标 / 区域出口</span><span><i class="key-path"></i>最短路径</span><span><i class="key-edge"></i>合法移动关系</span></div>
+<div class="graph-current-code" id="graphScope"></div>
+<div class="graph-viewport" id="graphViewport"><svg id="graphSvg" class="graph-svg" viewBox="0 0 1000 880" role="group" tabindex="0" aria-label="汉诺塔状态图；悬停预览状态，单击选中；方向键选择相邻点，回车查看" xmlns="http://www.w3.org/2000/svg"><g id="graphWorld"></g></svg><div id="graphEmpty" class="graph-empty hidden"></div><div class="hover-preview hidden" id="graphHover" aria-hidden="true"><h3 id="graphHoverTitle"></h3><div class="mini-towers" id="graphHoverTowers"></div><p id="graphHoverNote"></p></div></div>
+<div class="graph-current-code" id="graphCurrent" aria-live="polite"></div>
+<div class="graph-detail"><span class="graph-detail-text" id="graphDetail">悬停预览布局，单击选中状态；选中不会改变当前局面。</span><button id="graphExpand" disabled>展开所选区域</button></div>
+<details class="graph-explain"><summary>读图说明</summary><p class="graph-note" id="graphNote"></p></details>
+</section>
+<details class="help"><summary>玩法与操作说明</summary><p>每次只移动柱子最上面的一个盘子，大盘不能放在小盘上。开启「手动移动」后，依次点击起点柱和终点柱来执行一步移动，最短路径会重新计算。空格键执行下一步。<br>所有初始状态修改都在「初始状态和目标」面板完成；状态图用于预览、选择和路径追踪。盘子数量受浏览器内存限制，步骤按需计算；大量盘子时棋盘折叠显示，状态图可分层查看。</p></details>
+<footer>单文件 · 无需联网 · 三柱汉诺塔</footer>
+</main>
+<script>
+(() => {
+'use strict';
+// 盘子编号从 1 开始，位置数组按编号从小到大保存柱子索引。
+// 任意合法布局到指定柱的最短路径：若最大盘不在目标柱，
+// 必须先把所有小盘移至第三柱，再移动最大盘，最后搬运小盘。
+const Hanoi = {
+ next(pos,target){
+  for(let i=pos.length-1;i>=0;i--){
+   if(pos[i]===target)continue;
+   const from=pos[i],aux=3-from-target;
+   let clear=true;
+   for(let j=i-1;j>=0;j--)if(pos[j]!==aux){clear=false;break;}
+   if(clear)return {disk:i+1,from,to:target};
+   target=aux;
+  }
+  return null;
+ },
+ distance(pos,target){
+  let value=0n;
+  for(let i=pos.length-1;i>=0;i--)if(pos[i]!==target){value+=1n<<BigInt(i);target=3-pos[i]-target;}
+  return value;
+ }
+};
+const $=id=>document.getElementById(id),names=['A','B','C'];
+let pos=new Uint8Array(5),initial=pos.slice(),editing=true,history=[],page=0,selected=null,timer=null;
+const PAGE=12,SHOWN=45;
+const SVG_NS='http://www.w3.org/2000/svg';
+let stateGraph=null,graphSelection=null,graphScale=1,graphX=0,graphY=0,graphDrag=null,graphDragged=false;
+let graphFocus=[],graphParents=[],graphTotal=0,graphFollow=true;
+let moveSourceEl=null,moveGhostEl=null,moveFrame=null,hoverFrame=null,hoverCode=null,hoverEvent=null;
+let activeMoveAnimation=null;
+function renderLayoutMethod(){const method=$('layoutMethod').value;for(const name of ['random','graph','manual'])$(name+'Method').classList.toggle('hidden',method!==name);}
+function updateMoveLocks(){
+ const busy=activeMoveAnimation!==null,done=Hanoi.next(pos,target())===null;
+ $('next').disabled=busy||editing||done;$('undo').disabled=busy||editing||!history.length;$('manualMove').disabled=busy;
+ for(const tower of $('towers').children)tower.disabled=busy||editing||!$('manualMove').checked;
+ $('board').classList.toggle('animating',busy);
+}
+function finishMoveAnimation(motion){
+ if(activeMoveAnimation!==motion)return;motion.landing.style.visibility='';motion.node.remove();activeMoveAnimation=null;updateMoveLocks();scheduleMoveGuide();
+}
+function cancelMoveAnimation(){const motion=activeMoveAnimation;if(!motion)return;if(motion.frame!==null)cancelAnimationFrame(motion.frame);finishMoveAnimation(motion);}
+function captureMoveObstacles(disk){
+ return Array.from($('board').querySelectorAll('[data-disk], .compressed')).filter(el=>el.getAttribute('data-disk')!==String(disk)).map(el=>{const r=el.getBoundingClientRect();return {left:r.left,top:r.top,width:r.width,height:r.height};}).filter(r=>r.width>0&&r.height>0);
+}
+function planMovePath(from,to,obstacles){
+ const start={x:from.left+from.width/2,y:from.top},end={x:to.left+to.width/2,y:to.top},dx=end.x-start.x,span=Math.abs(dx),halfWidth=Math.max(from.width,to.width)/2,height=Math.max(from.height,to.height),gap=10;
+ const relevant=obstacles.filter(r=>r.left+r.width>Math.min(start.x,end.x)-halfWidth&&r.left<Math.max(start.x,end.x)+halfWidth);
+ const baseLift=Math.max(24,Math.min(64,span*.13));let lift=baseLift;
+ // 盘堆只影响拱高：尝试从上方掠过，不添加直角转折或强制绕行点。
+ if(span>1)for(const r of relevant){
+  const t1=(r.left-halfWidth-start.x)/dx,t2=(r.left+r.width+halfWidth-start.x)/dx,lo=Math.max(.08,Math.min(t1,t2)),hi=Math.min(.92,Math.max(t1,t2));
+  if(lo>hi)continue;
+  for(const part of [.25,.5,.75]){const t=lo+(hi-lo)*part,baseline=start.y+(end.y-start.y)*t,needed=(baseline+height+gap-r.top)/(4*t*(1-t));lift=Math.max(lift,needed);}
+ }
+ // 限制拱高，保持弧线自然，也避免为了严格避让而飞出棋盘上方。
+ const ceiling=Math.min(start.y,end.y,...relevant.map(r=>r.top))-height-gap;let ceilingLift=Infinity;
+ for(let i=1;i<48;i++){const t=i/48;ceilingLift=Math.min(ceilingLift,(start.y+(end.y-start.y)*t-ceiling)/(4*t*(1-t)));}
+ lift=Math.max(0,Math.min(lift,Math.max(baseLift,span*.9+Math.abs(end.y-start.y)*.35),ceilingLift));
+ const path={start,end,control:{x:(start.x+end.x)/2,y:(start.y+end.y)/2-2*lift},lift,gap,points:[],length:0};
+ for(let i=0;i<=32;i++){const point=pointOnMovePath(path,i/32),last=path.points[path.points.length-1];if(last)path.length+=Math.hypot(point.x-last.x,point.y-last.y);path.points.push(point);}
+ return path;
+}
+function pointOnMovePath(path,progress){
+ const t=Math.max(0,Math.min(1,progress)),u=1-t;return {x:u*u*path.start.x+2*u*t*path.control.x+t*t*path.end.x,y:u*u*path.start.y+2*u*t*path.control.y+t*t*path.end.y};
+}
+function animateStateChange(move,change){
+ cancelMoveAnimation();
+ const source=$('board').querySelector(`[data-disk="${move.disk}"]`),from=source?source.getBoundingClientRect():null,automatic=timer!==null;
+ const obstacles=from&&$('animateMoves').checked?captureMoveObstacles(move.disk):[];
+ change();render();
+ const landing=$('board').querySelector(`[data-disk="${move.disk}"]`);
+ if(!from||!landing||!from.width||!$('animateMoves').checked)return;
+ const to=landing.getBoundingClientRect(),node=landing.cloneNode(true);node.className='disk flying-disk';node.setAttribute('aria-hidden','true');node.removeAttribute('data-disk');
+ Object.assign(node.style,{left:`${from.left}px`,top:`${from.top}px`,width:`${from.width}px`,height:`${from.height}px`,visibility:'visible'});document.body.append(node);landing.style.visibility='hidden';
+ const path=planMovePath(from,to,obstacles.concat(captureMoveObstacles(move.disk))),duration=automatic?Math.min(500,Math.max(100,Number($('speed').value)*.72)):Math.min(800,Math.max(480,path.length*.85));
+ const motion={node,landing,frame:null,start:null,duration,path};activeMoveAnimation=motion;updateMoveLocks();
+ // 使用渲染帧直接更新位移，页面开关决定是否播放，不受系统动画偏好或动画接口支持情况影响。
+ function draw(timestamp){
+  if(activeMoveAnimation!==motion)return;if(motion.start===null)motion.start=timestamp;
+  const progress=Math.min(1,Math.max(0,(timestamp-motion.start)/duration)),eased=progress*progress*(3-2*progress);
+  const point=pointOnMovePath(path,eased),width=from.width+(to.width-from.width)*eased;
+  node.style.transform=`translate(${point.x-width/2-from.left}px,${point.y-from.top}px)`;
+  node.style.width=`${width}px`;
+  if(progress===1){finishMoveAnimation(motion);return;}motion.frame=requestAnimationFrame(draw);
+ }
+ motion.frame=requestAnimationFrame(draw);
+}
+function updateGraphImport(){
+ const available=editing&&stateGraph&&graphSelection!==null;$('graphAdopt').disabled=!available;
+ $('graphImportDetail').textContent=stateGraph&&graphSelection!==null?`已选${stateGraph.offset?'区域':'状态'} ${stateWord(graphSelection)}。${stateGraph.offset?'采用时设置可见大盘及固定盘的位置，内部小盘保留当前摆放。':'采用后成为新的初始布局。'}${editing?'':'请先点击「编辑当前局面」。'}`:'可选：在下方状态图中选中一个点，再在这里采用它。';
+}
+function hideGraphHover(){hoverCode=null;hoverEvent=null;$('graphHover').classList.add('hidden');if(stateGraph&&stateGraph.hover)stateGraph.hover.setAttribute('visibility','hidden');}
+function nearestGraphPoint(event){
+ if(!stateGraph)return null;const point=graphPoint(event),x=(point.x-graphX)/graphScale,y=(point.y-graphY)/graphScale;let best=null,distance=(10/graphPixelScale())**2;
+ stateGraph.nodes.forEach((p,code)=>{const d=(p.x-x)**2+(p.y-y)**2;if(d<distance){distance=d;best=code;}});return best;
+}
+function showGraphHover(event){
+ if(!stateGraph||graphDrag)return;const code=nearestGraphPoint(event);if(code===null){hideGraphHover();return;}
+ const g=stateGraph,point=g.nodes[code];g.hover.setAttribute('cx',point.x);g.hover.setAttribute('cy',point.y);g.hover.setAttribute('visibility','visible');
+ if(hoverCode!==code){
+  hoverCode=code;$('graphHoverTitle').textContent=`${g.offset?'区域':'状态'} ${stateWord(code)}`;$('graphHoverTowers').replaceChildren();
+  const state=decodeState(code,g.n),rods=[[],[],[]];state.forEach((r,i)=>rods[r].unshift(i+1));
+  for(let r=0;r<3;r++){
+   const tower=document.createElement('div');tower.className='mini-tower';
+   for(const disk of rods[r].slice().reverse()){const el=document.createElement('div');el.className='mini-disk';el.textContent=disk+g.offset;el.style.height=g.n>7?'10px':'14px';el.style.width=`${25+70*disk/g.n}%`;el.style.background=`hsl(${(205+(disk+g.offset)*37)%360} 70% 73%)`;tower.append(el);}
+   const label=document.createElement('div');label.className='mini-label';label.textContent=names[r];tower.append(label);$('graphHoverTowers').append(tower);
+  }
+  $('graphHoverNote').textContent=g.offset?`预览 ${g.offset+1}～${g.offset+g.n} 号大盘；小盘未展开。单击选中后可展开。`:graphFocus.length?`预览 1～${g.n} 号盘；其余 ${graphFocus.length} 个大盘沿用本区域固定位置。`:'1 号最小。单击选中，不改变当前局面。';
+ }
+ const popup=$('graphHover'),rect=$('graphViewport').getBoundingClientRect();popup.classList.remove('hidden');
+ const width=popup.offsetWidth,height=popup.offsetHeight,x=event.clientX-rect.left,y=event.clientY-rect.top;
+ popup.style.left=`${Math.max(8,Math.min(rect.width-width-8,x+width+22<rect.width?x+18:x-width-18))}px`;
+ popup.style.top=`${Math.max(8,Math.min(rect.height-height-8,y+height+22<rect.height?y+18:y-height-18))}px`;
+}
+function updateMoveGuide(){
+ const arrow=$('moveArrow');if(editing||!moveSourceEl||!moveGhostEl){arrow.setAttribute('d','');return;}
+ const rect=$('board').getBoundingClientRect(),source=moveSourceEl.getBoundingClientRect(),dest=moveGhostEl.getBoundingClientRect();
+ if(!rect.width||!rect.height)return;
+ const path=planMovePath({left:source.left,top:source.top-5,width:source.width,height:source.height},{left:dest.left,top:dest.top-7,width:dest.width,height:dest.height},captureMoveObstacles(Number(moveSourceEl.getAttribute('data-disk'))));
+ $('moveOverlay').setAttribute('viewBox',`0 0 ${rect.width} ${rect.height}`);arrow.setAttribute('stroke-linejoin','round');arrow.setAttribute('d',`M${path.start.x-rect.left},${path.start.y-rect.top} Q${path.control.x-rect.left},${path.control.y-rect.top} ${path.end.x-rect.left},${path.end.y-rect.top}`);
+}
+function scheduleMoveGuide(){if(moveFrame!==null)cancelAnimationFrame(moveFrame);moveFrame=requestAnimationFrame(()=>{moveFrame=null;updateMoveGuide();});}
+function svgElement(tag,attrs={}){const el=document.createElementNS(SVG_NS,tag);for(const [key,value] of Object.entries(attrs))el.setAttribute(key,String(value));return el;}
+function encodeState(state){let code=0,power=1;for(const rod of state){code+=rod*power;power*=3;}return code;}
+function decodeState(code,n){const state=new Uint8Array(n);for(let i=0;i<n;i++){state[i]=code%3;code=Math.floor(code/3);}return state;}
+function adjacentStates(state){
+ const tops=[-1,-1,-1],moves=[];for(let i=0;i<state.length;i++)if(tops[state[i]]<0)tops[state[i]]=i;
+ const code=encodeState(state);
+ for(let from=0;from<3;from++)if(tops[from]>=0)for(let to=0;to<3;to++)if(from!==to&&(tops[to]<0||tops[from]<tops[to]))moves.push({code:code+(to-from)*3**tops[from],disk:tops[from]+1,from,to});
+ return moves;
+}
+function makeStateGraph(n){
+ const size=3**n,nodes=new Array(size),edges=[];
+ const corners=[{x:70,y:805},{x:930,y:805},{x:500,y:805-430*Math.sqrt(3)}];
+ // 子图的两个内顶点交换柱子标签，使跨子图的合法移动保持单位长度。
+ function place(level,code,vertices){
+  if(level===1){for(let r=0;r<3;r++)nodes[code+r]={...vertices[r]};return;}
+  const ratio=(2**(level-1)-1)/(2**level-1);
+  for(let r=0;r<3;r++){
+   const child=vertices.map((v,s)=>{if(s===r)return vertices[r];const toward=vertices[3-r-s];return {x:vertices[r].x+(toward.x-vertices[r].x)*ratio,y:vertices[r].y+(toward.y-vertices[r].y)*ratio};});
+   place(level-1,code+r*3**(level-1),child);
+  }
+ }
+ place(n,0,corners);
+ for(let code=0;code<size;code++){
+  nodes[code].neighbors=adjacentStates(decodeState(code,n)).map(move=>move.code);
+  for(const other of nodes[code].neighbors)if(code<other)edges.push([code,other]);
+ }
+ return {n,size,nodes,edges,corners};
+}
+function graphPixelScale(){const matrix=$('graphSvg').getScreenCTM();return graphScale*(matrix?Math.hypot(matrix.a,matrix.b)||1:1);}
+function refreshGraphMarkers(){
+ if(!stateGraph||!stateGraph.current)return;const g=stateGraph,unit=1/graphPixelScale();
+ g.current.setAttribute('r',4.5*unit);g.selection.setAttribute('r',8*unit);
+ if(g.hover)g.hover.setAttribute('r',6*unit);
+ if(g.goalCode!==undefined){const p=g.nodes[g.goalCode],r=9*unit;g.goal.setAttribute('d',`M${p.x},${p.y-r}L${p.x+r},${p.y}L${p.x},${p.y+r}L${p.x-r},${p.y}Z`);}
+ if(g.labels)g.labels.forEach((label,r)=>{const p=g.corners[r];label.setAttribute('y',p.y+(r===2?-20:28)*unit);label.setAttribute('font-size',16*unit);label.style.fontSize=`${16*unit}px`;});
+}
+function graphTransform(){hideGraphHover();$('graphWorld').setAttribute('transform',`translate(${graphX} ${graphY}) scale(${graphScale})`);refreshGraphMarkers();}
+function fitGraph(){graphScale=1;graphX=0;graphY=0;graphTransform();}
+function zoomGraph(factor,cx=500,cy=440){const scale=Math.max(1,Math.min(4096,graphScale*factor)),ratio=scale/graphScale;graphX=cx-(cx-graphX)*ratio;graphY=cy-(cy-graphY)*ratio;graphScale=scale;graphTransform();}
+function describeState(code){const rods=[[],[],[]];decodeState(code,stateGraph.n).forEach((r,i)=>rods[r].unshift(i+1+stateGraph.offset));return names.map((name,r)=>`${name} 柱：${rods[r].length?rods[r].join('、'):'无可见盘'}`).join('；');}
+function stateWord(code){return Array.from(decodeState(code,stateGraph.n),r=>names[r]).join('');}
+function powerOfThree(n){return n<=80?(3n**BigInt(n)).toString():`3^${n.toLocaleString()}`;}
+function focusMatches(){for(let i=0;i<graphFocus.length;i++)if(graphFocus[i]!==pos[pos.length-1-i])return false;return true;}
+function localTarget(){let t=target();for(const rod of graphFocus)if(rod!==t)t=3-rod-t;return t;}
+function openGraphRegion(focus,follow=false){graphParents.push(graphFocus.slice());graphFocus=focus;graphFollow=follow;stateGraph=null;renderGraph();}
+function inspectGraph(code){
+ graphSelection=code;const point=stateGraph.nodes[code];stateGraph.selection.setAttribute('cx',point.x);stateGraph.selection.setAttribute('cy',point.y);stateGraph.selection.setAttribute('visibility','visible');
+ $('graphDetail').textContent=`所选${stateGraph.offset?'区域':'状态'} ${stateWord(code)} ｜ ${describeState(code)}（可见盘从下到上）${stateGraph.offset?`；区域内含 ${powerOfThree(stateGraph.offset)} 种状态，可继续展开`:''}。如需用作起点，请在「初始状态和目标」面板中采用。`;$('graphExpand').disabled=stateGraph.offset===0;updateGraphImport();
+}
+function buildGraph(){
+ const free=pos.length-graphFocus.length,visible=Math.min(free,Number($('graphDepth').value)||10);
+ stateGraph=makeStateGraph(visible);stateGraph.offset=free-visible;stateGraph.fixed=graphFocus.slice();graphSelection=null;const g=stateGraph,world=$('graphWorld');world.replaceChildren();fitGraph();
+ const coord=value=>Number(value.toFixed(5));
+ const edges=svgElement('path',{class:'graph-edges','vector-effect':'non-scaling-stroke',d:g.edges.map(([a,b])=>`M${coord(g.nodes[a].x)},${coord(g.nodes[a].y)}L${coord(g.nodes[b].x)},${coord(g.nodes[b].y)}`).join(' ')});world.append(edges);
+ // 零长度线段配合圆形线帽，让每个点都以固定屏幕直径绘制；
+ // 每个区域只占一个 SVG path，避免为数十万个状态创建独立 DOM 元素。
+ for(let region=0;region<3;region++){
+  const start=region*g.size/3,end=(region+1)*g.size/3,segments=[];
+  for(let code=start;code<end;code++){const p=g.nodes[code];segments.push(`M${coord(p.x)},${coord(p.y)}h0`);}
+  world.append(svgElement('path',{class:`graph-dots region-${region}`,'vector-effect':'non-scaling-stroke','stroke-linecap':'round','stroke-width':'3',fill:'none',d:segments.join(' ')}));
+ }
+ g.route=svgElement('path',{class:'graph-route'});world.append(g.route);
+ g.selection=svgElement('circle',{class:'graph-selected','vector-effect':'non-scaling-stroke',visibility:'hidden'});
+ g.goal=svgElement('path',{class:'graph-goal','vector-effect':'non-scaling-stroke'});g.current=svgElement('circle',{class:'graph-current','vector-effect':'non-scaling-stroke'});
+ g.hover=svgElement('circle',{class:'graph-hover-ring','vector-effect':'non-scaling-stroke',visibility:'hidden'});world.append(g.selection,g.goal,g.current,g.hover);
+ g.labels=g.corners.map((corner,r)=>{const label=svgElement('text',{class:'graph-corner',x:corner.x,'text-anchor':r===0?'start':r===1?'end':'middle'});label.style.textAnchor=r===0?'start':r===1?'end':'middle';label.textContent=`${g.offset||graphFocus.length?'可见盘均':'全部'}在 ${names[r]} 柱`;world.append(label);return label;});
+ $('graphDetail').textContent=g.offset?'悬停预览区域，单击选中后可展开；「定位当前状态」可直接查看细节。':'悬停预览布局，单击选中状态；选中不会改变当前局面。';$('graphExpand').disabled=true;updateGraphImport();
+}
+function renderGraph(){
+ if(graphTotal!==pos.length){graphTotal=pos.length;graphFocus=[];graphParents=[];graphFollow=true;stateGraph=null;}
+ let containsCurrent=focusMatches();
+ if(graphFollow&&!containsCurrent){graphFocus=Array.from(pos.subarray(pos.length-graphFocus.length)).reverse();stateGraph=null;containsCurrent=true;}
+ if(!stateGraph)buildGraph();
+ const g=stateGraph,state=pos.slice(g.offset,g.offset+g.n),code=encodeState(state),t=localTarget(),goal=t*(g.size-1)/2,route=containsCurrent?[code]:[];let at=code,move;
+ if(containsCurrent)while((move=Hanoi.next(state,t))!==null){state[move.disk-1]=move.to;at+=(move.to-move.from)*3**(move.disk-1);route.push(at);}
+ g.currentCode=containsCurrent?code:0;
+ g.route.setAttribute('d',route.map((index,i)=>`${i?'L':'M'}${g.nodes[index].x},${g.nodes[index].y}`).join(' '));
+ const current=g.nodes[code];g.goalCode=goal;
+ g.current.setAttribute('cx',current.x);g.current.setAttribute('cy',current.y);
+ g.current.setAttribute('visibility',containsCurrent?'visible':'hidden');
+ refreshGraphMarkers();
+ const globalGoalHere=graphFocus.every(rod=>rod===target()),aggregate=g.offset>0;
+ $('graphTitle').textContent=aggregate?'状态空间 · 递归总览':'状态空间 · 逐点视图';
+ $('graphStats').textContent=`全局 ${powerOfThree(pos.length)} 种状态 ｜ 本图 ${g.size.toLocaleString()} 个${aggregate?'区域':'状态'} · ${g.edges.length.toLocaleString()} 条${aggregate?'区域间连线':'合法连线'}`;
+ $('graphScope').textContent=`显示 ${g.offset+1}～${g.offset+g.n} 号盘${graphFocus.length?`；已固定最大的 ${graphFocus.length.toLocaleString()} 个盘子`:''}${aggregate?`；每个区域含 ${powerOfThree(g.offset)} 种状态`:'；每个点就是一个完整合法状态'}。`;
+ $('graphCurrent').textContent=containsCurrent?`当前${aggregate?'所在区域':'状态'} ${stateWord(code)} ｜ ${globalGoalHere?'目标':'本区域最优出口'}：可见盘均在 ${names[t]} 柱 ｜ ${aggregate?'区域间最优移动':'本区域最短路径'} ${route.length-1} 步${!aggregate&&globalGoalHere&&code===goal?' ｜ 已到达目标':''}`:'当前状态在此区域外；点击「定位当前状态」，或返回总览。';
+ $('graphNote').textContent=`默认完整显示最多 10 层（59,049 个状态），可将显示层数提高到 12 层（531,441 个状态）；密集处请放大查看。点径、线宽与标记大小在缩放时保持屏幕尺寸不变。${aggregate?'本图的点是状态子图的聚合区域；每条连线表示两个区域之间存在一次合法的大盘移动，进入和离开区域前可能需要移动内部小盘。黄色线是全局最短解投影到这些区域后的路线，不等于完整移动步数。展开区域可继续查看内部状态与连线。':'每条边长度相等，代表移动一个盘子。黄色线是当前状态到目标（或离开本区域前的出口）的一条最短路径。'} 编码从左到右对应本图可见盘从小到大的柱子。可缩放、拖动；聚焦图后用方向键查看相邻点，回车选中。`;
+ $('graphBack').disabled=!graphParents.length;$('graphOverview').disabled=!graphFocus.length;
+}
+function target(){return Number($('target').value)}
+function stop(){if(timer!==null){clearInterval(timer);timer=null;}$('auto').textContent='自动演示';}
+function message(text=''){$('status').textContent=text;}
+function topDisk(rod){for(let i=0;i<pos.length;i++)if(pos[i]===rod)return i;return -1;}
+function render(){
+ cancelMoveAnimation();
+ const move=Hanoi.next(pos,target()),done=!move;
+ hideGraphHover();moveSourceEl=null;moveGhostEl=null;
+ $('modeBadge').textContent=editing?'设置布局':done?'已完成':'逐步求解';
+ $('targetLabel').textContent=`目标 ${names[target()]} 柱`;
+ $('stageHint').textContent=editing?'初始状态预览 · 在初始状态和目标面板编辑':selected!==null?`已选 ${names[selected]} 柱，请点击终点柱。`:$('manualMove').checked?'手动移动已开启 · 依次点击起点柱和终点柱':'按推荐步骤移动，或开启自动演示';
+ $('steps').textContent=history.length.toLocaleString();
+ if(pos.length<=4096){const d=Hanoi.distance(pos,target());$('remaining').textContent=d.toString();}
+ else $('remaining').textContent=done?'0':`至多 2^${pos.length.toLocaleString()} − 1 步`;
+ $('nextHint').textContent=done?'所有盘子已到达目标柱。':`把 ${move.disk} 号盘从 ${names[move.from]} 柱移到 ${names[move.to]} 柱`;
+ $('nextTitle').textContent=editing?'开始后第一步':$('manualMove').checked?'推荐下一步':'下一步';
+ $('start').classList.toggle('hidden',!editing);$('editor').classList.toggle('hidden',!editing);
+ $('edit').classList.toggle('hidden',editing);$('setupLocked').classList.toggle('hidden',editing);$('playControls').classList.toggle('hidden',editing);$('readyMessage').classList.toggle('hidden',!editing);$('moveGuideNote').classList.toggle('hidden',editing||done);
+ $('next').textContent=move?`下一步：移动 ${move.disk} 号盘`:'已完成';
+ $('setupDescription').textContent=editing?'设置盘子数量、目标柱和初始摆放，再开始求解。':'本轮初始摆放已锁定；仍可调整目标柱。';
+ const summary=[0,0,0],startState=editing?pos:initial;for(const rod of startState)summary[rod]++;$('setupSummary').replaceChildren();
+ for(let r=0;r<3;r++){const chip=document.createElement('span');chip.textContent=`${names[r]} 柱 ${summary[r]} 盘`;$('setupSummary').append(chip);}
+ $('next').disabled=editing||done;$('undo').disabled=editing||!history.length;$('auto').disabled=editing||done;
+ $('reset').disabled=editing;$('edit').disabled=editing;
+ $('allA').disabled=!editing;$('random').disabled=!editing;
+ $('count').disabled=!editing;$('applyCount').disabled=!editing;renderLayoutMethod();
+ $('towers').replaceChildren();
+ const rods=[[],[],[]],counts=[0,0,0];
+ for(let i=0;i<pos.length;i++){const r=pos[i];counts[r]++;if(rods[r].length<SHOWN)rods[r].push(i+1);}
+ for(let r=0;r<3;r++){
+  const button=document.createElement('button');button.className='tower'+(r===target()?' target':'')+(selected===r?' selected':'');button.disabled=editing||!$('manualMove').checked;button.setAttribute('aria-label',`${names[r]} 柱，${counts[r]} 个盘子${r===target()?'，目标柱':''}`);button.onclick=()=>clickRod(r);
+  const stack=document.createElement('div');stack.className='stack';
+  if(!editing&&move&&r===move.to){const ghost=document.createElement('div');ghost.className='disk ghost';ghost.style.width=`${20+74*move.disk/pos.length}%`;ghost.style.background=`hsl(${(205+move.disk*37)%360} 70% 73%)`;ghost.textContent=move.disk;ghost.setAttribute('aria-hidden','true');stack.append(ghost);moveGhostEl=ghost;}
+  for(const d of rods[r]){const el=document.createElement('div');el.className='disk'+(!editing&&move&&move.disk===d?' highlight':'');el.setAttribute('data-disk',d);el.style.width=`${20+74*d/pos.length}%`;el.style.background=`hsl(${(205+d*37)%360} 70% 73%)`;el.textContent=d;stack.append(el);if(!editing&&move&&move.disk===d)moveSourceEl=el;}
+  if(counts[r]>SHOWN){const el=document.createElement('div');el.className='compressed';el.textContent=`底部另有 ${counts[r]-SHOWN} 个盘子`;stack.append(el);}
+  const label=document.createElement('span');label.className='tower-label';label.textContent=`${names[r]}${r===target()?' · 目标':''}`;button.append(stack,label);$('towers').append(button);
+ }
+ if(editing)renderEditor();
+ renderGraph();
+ updateGraphImport();scheduleMoveGuide();
+ updateMoveLocks();
+ if(done)stop();
+}
+function renderEditor(){
+ const pages=Math.ceil(pos.length/PAGE);page=Math.min(page,pages-1);$('diskGrid').replaceChildren();
+ for(let i=page*PAGE;i<Math.min(pos.length,(page+1)*PAGE);i++){
+  const row=document.createElement('label');row.className='disk-row';const text=document.createElement('span');text.textContent=`${i+1} 号盘`;
+  const select=document.createElement('select');select.setAttribute('aria-label',`${i+1} 号盘所在柱子`);
+  names.forEach((name,r)=>{const option=document.createElement('option');option.value=r;option.textContent=name;select.append(option);});select.value=pos[i];
+  select.onchange=()=>{pos[i]=Number(select.value);message();render();};row.append(text,select);$('diskGrid').append(row);
+ }
+ $('pageLabel').textContent=`${page+1} / ${pages}`;$('prevPage').disabled=page===0;$('nextPage').disabled=page===pages-1;
+}
+function execute(move){
+ if(activeMoveAnimation)return;
+ if(topDisk(move.from)!==move.disk-1)throw new Error('只能移动最上方盘子');
+ const dest=topDisk(move.to);if(dest>=0&&dest<move.disk-1)throw new Error('大盘不能放在小盘上');
+ animateStateChange(move,()=>{pos[move.disk-1]=move.to;history.push(move);selected=null;message(`第 ${history.length} 步：${move.disk} 号盘从 ${names[move.from]} 柱移到 ${names[move.to]} 柱。`);});
+}
+function step(){if(editing||activeMoveAnimation)return;const move=Hanoi.next(pos,target());if(move)execute(move);}
+function clickRod(r){
+ if(editing||activeMoveAnimation||!$('manualMove').checked)return;
+ stop();if(selected===null){if(topDisk(r)<0){message('这根柱子没有盘子。');return;}selected=r;message();render();return;}
+ if(selected===r){selected=null;message();render();return;}
+ const disk=topDisk(selected)+1,dest=topDisk(r);if(dest>=0&&dest<disk-1){message('不能把大盘放到小盘上，请选择其他柱子。');return;}
+ execute({disk,from:selected,to:r});
+}
+$('applyCount').onclick=()=>{
+ if(!editing)return;
+ const n=Number($('count').value);if(!Number.isSafeInteger(n)||n<1){message('请输入可安全表示的正整数盘子数量。');return;}
+ try{const next=new Uint8Array(n);next.set(pos.subarray(0,Math.min(n,pos.length)));stop();pos=next;initial=new Uint8Array(0);editing=true;history=[];page=0;selected=null;message('数量已更新，原有盘子的柱子已保留，新增盘子放在 A 柱。');render();}catch(e){message('浏览器无法分配这么多盘子的内存，请减小数量。');}
+};
+$('allA').onclick=()=>{if(!editing)return;pos.fill(0);message();render();};
+$('random').onclick=()=>{if(!editing)return;for(let i=0;i<pos.length;i++)pos[i]=Math.floor(Math.random()*3);message();render();};
+$('target').onchange=()=>{stop();selected=null;message('目标柱已更新，下一步已重新计算。');render();};
+$('start').onclick=()=>{initial=pos.slice();history=[];editing=false;selected=null;message();render();};
+$('next').onclick=()=>{stop();step();};
+$('undo').onclick=()=>{if(activeMoveAnimation)return;stop();const m=history[history.length-1];if(m)animateStateChange({disk:m.disk,from:m.to,to:m.from},()=>{history.pop();pos[m.disk-1]=m.from;selected=null;message('已撤销上一步。');});};
+$('auto').onclick=()=>{if(timer!==null){stop();return;}selected=null;timer=setInterval(step,Number($('speed').value));$('auto').textContent='暂停演示';};
+$('speed').onchange=()=>{if(timer!==null){stop();timer=setInterval(step,Number($('speed').value));$('auto').textContent='暂停演示';}};
+$('reset').onclick=()=>{stop();pos=initial.slice();history=[];selected=null;message('已回到初始布局。');render();};
+$('edit').onclick=()=>{stop();editing=true;history=[];selected=null;message('当前局面已转为可编辑布局。');render();};
+$('manualMove').onchange=()=>{stop();selected=null;message();render();};
+$('animateMoves').onchange=()=>{if(!$('animateMoves').checked)cancelMoveAnimation();message($('animateMoves').checked?'移动动画已开启。':'移动动画已关闭，盘子将直接到达目标位置。');};
+$('layoutMethod').onchange=renderLayoutMethod;
+$('prevPage').onclick=()=>{page--;renderEditor();};$('nextPage').onclick=()=>{page++;renderEditor();};
+$('graphZoomIn').onclick=()=>zoomGraph(1.5);$('graphZoomOut').onclick=()=>zoomGraph(1/1.5);$('graphFit').onclick=fitGraph;
+$('graphDepth').onchange=()=>{stop();stateGraph=null;renderGraph();};
+$('graphSvg').onclick=event=>{
+ if(!stateGraph||graphDragged)return;const best=nearestGraphPoint(event);
+ if(best!==null)inspectGraph(best);
+};
+$('graphSvg').onkeydown=event=>{
+ if(!stateGraph)return;const g=stateGraph,code=graphSelection===null?g.currentCode:graphSelection,point=g.nodes[code];
+ if(event.key==='Enter'||event.key===' '){event.preventDefault();inspectGraph(code);return;}
+ const directions={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]},direction=directions[event.key];if(!direction)return;event.preventDefault();
+ let best=null,score=0;for(const other of point.neighbors){const p=g.nodes[other],dx=p.x-point.x,dy=p.y-point.y,value=(dx*direction[0]+dy*direction[1])/Math.hypot(dx,dy);if(value>score){score=value;best=other;}}
+ if(best!==null)inspectGraph(best);
+};
+if(typeof ResizeObserver==='function'){new ResizeObserver(refreshGraphMarkers).observe($('graphSvg'));new ResizeObserver(scheduleMoveGuide).observe($('board'));}
+$('graphAdopt').onclick=()=>{if(!editing||!stateGraph||graphSelection===null)return;stop();const g=stateGraph;pos.set(decodeState(graphSelection,g.n),g.offset);for(let i=0;i<graphFocus.length;i++)pos[pos.length-1-i]=graphFocus[i];initial=pos.slice();history=[];selected=null;page=0;message(g.offset?'已采用所选区域的大盘布局，内部小盘位置保留，点击「开始求解」继续。':'已将所选状态设为初始布局，点击「开始求解」继续。');render();};
+$('graphExpand').onclick=()=>{if(!stateGraph||graphSelection===null||!stateGraph.offset)return;const visible=Array.from(decodeState(graphSelection,stateGraph.n)).reverse();openGraphRegion(graphFocus.concat(visible));};
+$('graphOverview').onclick=()=>{graphFocus=[];graphParents=[];graphFollow=true;stateGraph=null;renderGraph();};
+$('graphBack').onclick=()=>{if(!graphParents.length)return;graphFocus=graphParents.pop();graphFollow=false;stateGraph=null;renderGraph();};
+$('graphLocate').onclick=()=>{const fixed=Math.max(0,pos.length-5);openGraphRegion(Array.from(pos.subarray(pos.length-fixed)).reverse(),true);};
+function graphPoint(event){const svg=$('graphSvg'),point=svg.createSVGPoint();point.x=event.clientX;point.y=event.clientY;return point.matrixTransform(svg.getScreenCTM().inverse());}
+$('graphSvg').addEventListener('wheel',event=>{if(!stateGraph)return;event.preventDefault();const p=graphPoint(event);zoomGraph(event.deltaY<0?1.15:1/1.15,p.x,p.y);},{passive:false});
+$('graphSvg').addEventListener('pointerdown',event=>{if(!stateGraph||event.button!==0)return;hideGraphHover();graphDragged=false;const p=graphPoint(event);graphDrag={id:event.pointerId,startX:p.x,startY:p.y,x:graphX,y:graphY};});
+$('graphSvg').addEventListener('pointermove',event=>{if(!graphDrag||event.pointerId!==graphDrag.id)return;const p=graphPoint(event),dx=p.x-graphDrag.startX,dy=p.y-graphDrag.startY;if(Math.hypot(dx,dy)>4){if(!graphDragged)$('graphSvg').setPointerCapture(event.pointerId);graphDragged=true;}if(graphDragged){graphX=graphDrag.x+dx;graphY=graphDrag.y+dy;graphTransform();}});
+function endGraphDrag(){graphDrag=null;}
+$('graphSvg').addEventListener('pointerup',endGraphDrag);$('graphSvg').addEventListener('pointercancel',endGraphDrag);$('graphSvg').addEventListener('lostpointercapture',endGraphDrag);
+$('graphSvg').addEventListener('pointermove',event=>{if(event.pointerType==='touch'||graphDrag)return;hoverEvent={clientX:event.clientX,clientY:event.clientY};if(hoverFrame===null)hoverFrame=requestAnimationFrame(()=>{hoverFrame=null;if(hoverEvent)showGraphHover(hoverEvent);});});
+$('graphSvg').addEventListener('pointerleave',hideGraphHover);
+document.addEventListener('keydown',event=>{if(!event.defaultPrevented&&event.code==='Space'&&!['INPUT','SELECT','BUTTON','TEXTAREA'].includes(document.activeElement.tagName)&&!editing){event.preventDefault();stop();step();}});
+render();
+})();
+</script>
+</body>
+</html>
